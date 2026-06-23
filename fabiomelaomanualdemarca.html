@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Book · Fabio Melao</title>
+<style>
+
+/* System fonts - no internet needed */
+
+
+:root {
+  --azul: #1B3A6B;
+  --azul-claro: #2952A3;
+  --naranja: #E8731A;
+  --naranja-suave: #F4A44A;
+  --negro: #0D0D0D;
+  --blanco: #FAFAF8;
+  --crema: #F5F0E8;
+  --dorado: #C4A35A;
+  --gris: #6B6B6B;
+  --gris-claro: #E8E5E0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(250,250,248,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gris-claro);
+}
+
+.nav-brand {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--azul);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--gris);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--naranja); }
+
+/* COVER */
+.cover {
+  min-height: 100vh;
+  background: var(--negro);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 80px 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 30%, rgba(232,115,26,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 15% 80%, rgba(27,58,107,0.3) 0%, transparent 60%);
+}
+
+.cover-tag {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--naranja);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 1s 0.3s forwards;
+}
+
+.cover-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(72px, 12vw, 160px);
+  font-weight: 300;
+  line-height: 0.9;
+  color: var(--blanco);
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: fadeUp 1s 0.5s forwards;
+}
+
+.cover-title strong {
+  font-weight: 700;
+  color: var(--naranja);
+  display: block;
+}
+
+.cover-subtitle {
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 64px;
+  opacity: 0;
+  animation: fadeUp 1s 0.7s forwards;
+}
+
+.cover-meta {
+  display: flex;
+  gap: 48px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 32px;
+  opacity: 0;
+  animation: fadeUp 1s 0.9s forwards;
+}
+
+.cover-meta-item span:first-child {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 4px;
+}
+
+.cover-meta-item span:last-child {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  color: var(--blanco);
+}
+
+/* SECTIONS */
+section {
+  padding: 100px 64px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+section.full {
+  max-width: 100%;
+  padding: 100px 0;
+}
+
+.section-tag {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--naranja);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.section-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 1.05;
+  margin-bottom: 48px;
+  color: var(--negro);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--azul);
+}
+
+/* CAP 1 - QUIÉN ES */
+.quien-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.quien-body p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.quien-quote {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 28px;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--azul);
+  border-left: 3px solid var(--naranja);
+  padding-left: 24px;
+  margin: 32px 0;
+}
+
+.quien-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stat-card {
+  background: var(--crema);
+  padding: 32px;
+  border-left: 3px solid var(--naranja);
+}
+
+.stat-num {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--azul);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--gris);
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+
+.proposito-box {
+  background: var(--azul);
+  color: var(--blanco);
+  padding: 48px;
+  margin-top: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.proposito-box::before {
+  content: '"';
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 200px;
+  color: rgba(255,255,255,0.05);
+  position: absolute;
+  top: -40px;
+  left: 20px;
+  line-height: 1;
+}
+
+.proposito-label {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--naranja-suave);
+  margin-bottom: 16px;
+}
+
+.proposito-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 26px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* DIVIDER */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--gris-claro);
+  margin: 0 64px;
+  width: calc(100% - 128px);
+}
+
+/* CAP 2 - CONCEPTO */
+.concepto-hero {
+  background: var(--negro);
+  padding: 100px 64px;
+}
+
+.concepto-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.concepto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-top: 48px;
+}
+
+.concepto-body p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 20px;
+}
+
+.declaracion {
+  background: var(--naranja);
+  padding: 40px;
+  margin-top: 32px;
+}
+
+.declaracion-label {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 12px;
+}
+
+.declaracion-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--blanco);
+  line-height: 1.5;
+}
+
+.formula-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 48px;
+}
+
+.formula-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--naranja);
+  margin-bottom: 32px;
+}
+
+.formula-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formula-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-left: 2px solid var(--naranja);
+}
+
+.formula-icon {
+  font-size: 24px;
+}
+
+.formula-text {
+  color: var(--blanco);
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+
+.formula-plus {
+  color: var(--naranja);
+  font-size: 20px;
+  text-align: center;
+  padding-left: 20px;
+}
+
+.analogia {
+  margin-top: 48px;
+  padding: 40px;
+  border: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+
+.analogia-emoji { font-size: 48px; margin-bottom: 16px; }
+
+.analogia-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 32px;
+  color: var(--naranja);
+  margin-bottom: 12px;
+}
+
+.analogia-body {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* CAP 3 - POSICIONAMIENTO */
+.pos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.pos-card {
+  padding: 40px;
+  position: relative;
+}
+
+.pos-card.hoy {
+  background: var(--crema);
+  border-left: 3px solid var(--gris-claro);
+}
+
+.pos-card.meta {
+  background: var(--azul);
+  color: var(--blanco);
+  border-left: 3px solid var(--naranja);
+}
+
+.pos-card-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gris);
+  margin-bottom: 12px;
+}
+
+.pos-card.meta .pos-card-label { color: var(--naranja-suave); }
+
+.pos-card-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.pos-card.meta .pos-card-title { color: var(--blanco); }
+
+.pos-card-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #555;
+}
+
+.pos-card.meta .pos-card-body { color: rgba(255,255,255,0.7); }
+
+.propuesta-valor {
+  background: var(--negro);
+  color: var(--blanco);
+  padding: 64px;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.propuesta-label {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--naranja);
+  margin-bottom: 20px;
+}
+
+.propuesta-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(22px, 3vw, 36px);
+  font-style: italic;
+  line-height: 1.4;
+  max-width: 700px;
+  margin: 0 auto 32px;
+}
+
+.palabra-clave {
+  display: inline-block;
+  font-size: 80px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  color: var(--naranja);
+  line-height: 1;
+}
+
+.frase-pos {
+  font-size: 14px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* CAP 4 - AUDIENCIA */
+.audiencia-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.audiencia-card {
+  padding: 48px;
+  border: 1px solid var(--gris-claro);
+  position: relative;
+}
+
+.audiencia-card.primaria { border-color: var(--azul); }
+.audiencia-card.secundaria { border-color: var(--naranja); }
+
+.audiencia-tipo {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.audiencia-card.primaria .audiencia-tipo { color: var(--azul); }
+.audiencia-card.secundaria .audiencia-tipo { color: var(--naranja); }
+
+.audiencia-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.audiencia-items {
+  list-style: none;
+}
+
+.audiencia-items li {
+  font-size: 14px;
+  color: #444;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gris-claro);
+  display: flex;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.audiencia-items li::before {
+  content: '→';
+  flex-shrink: 0;
+  color: var(--naranja);
+}
+
+/* CAP 5 - IDENTIDAD VISUAL */
+.visual-section {
+  background: var(--crema);
+  padding: 100px 64px;
+}
+
+.visual-inner { max-width: 1200px; margin: 0 auto; }
+
+.colores-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 64px;
+}
+
+.color-swatch {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  position: relative;
+}
+
+.color-swatch.azul { background: var(--azul); }
+.color-swatch.naranja { background: var(--naranja); }
+.color-swatch.blanco { background: var(--blanco); border: 1px solid var(--gris-claro); }
+.color-swatch.dorado { background: var(--dorado); }
+
+.color-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--blanco);
+}
+
+.color-swatch.blanco .color-name { color: var(--negro); }
+
+.color-hex {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+
+.color-swatch.blanco .color-hex { color: var(--gris); }
+
+.color-desc {
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.color-swatch.blanco .color-desc { color: rgba(0,0,0,0.3); }
+
+.estetica-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gris);
+  margin-bottom: 8px;
+}
+
+.estetica-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.estetica-body {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #444;
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+
+/* REFERENTES */
+.referentes-section {
+  padding: 100px 64px;
+  background: var(--negro);
+}
+
+.referentes-inner { max-width: 1200px; margin: 0 auto; }
+
+.referentes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.referente-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.referente-card:hover { border-color: var(--naranja); }
+
+.referente-img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  background: rgba(255,255,255,0.05);
+}
+
+.referente-img-placeholder {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, rgba(27,58,107,0.3), rgba(232,115,26,0.2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.referente-body { padding: 24px; }
+
+.referente-tag {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--naranja);
+  margin-bottom: 6px;
+}
+
+.referente-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  color: var(--blanco);
+  margin-bottom: 10px;
+}
+
+.referente-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.6;
+}
+
+/* CAP 6 - VOZ */
+.voz-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.voz-card {
+  padding: 36px;
+  border: 1px solid var(--gris-claro);
+}
+
+.voz-card-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--naranja);
+  margin-bottom: 12px;
+}
+
+.voz-card-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.voz-items { list-style: none; }
+
+.voz-item {
+  font-size: 14px;
+  color: #444;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gris-claro);
+  display: flex;
+  gap: 10px;
+}
+
+.voz-item.si::before { content: '✓'; color: #2E7D32; flex-shrink: 0; }
+.voz-item.no::before { content: '✗'; color: #C62828; flex-shrink: 0; }
+
+/* CAP 7 - PILARES */
+.pilares-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.pilar-card {
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pilar-card:nth-child(1) { background: var(--azul); color: var(--blanco); }
+.pilar-card:nth-child(2) { background: var(--crema); }
+.pilar-card:nth-child(3) { background: var(--crema); }
+.pilar-card:nth-child(4) { background: var(--naranja); color: var(--blanco); }
+
+.pilar-num {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 80px;
+  font-weight: 700;
+  opacity: 0.1;
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  line-height: 1;
+}
+
+.pilar-icon { font-size: 32px; margin-bottom: 16px; }
+
+.pilar-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.pilar-body {
+  font-size: 13px;
+  line-height: 1.7;
+  opacity: 0.8;
+}
+
+.pilar-ejemplos {
+  margin-top: 16px;
+  list-style: none;
+}
+
+.pilar-ejemplos li {
+  font-size: 12px;
+  padding: 4px 0;
+  opacity: 0.7;
+  display: flex;
+  gap: 8px;
+}
+
+.pilar-ejemplos li::before { content: '—'; flex-shrink: 0; }
+
+/* CAP 8 - OBJETIVOS */
+.objetivos-section {
+  background: var(--negro);
+  padding: 100px 64px;
+}
+
+.objetivos-inner { max-width: 1200px; margin: 0 auto; }
+
+.objetivos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.objetivo-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 36px;
+  text-align: center;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.objetivo-card:hover {
+  border-color: var(--naranja);
+  background: rgba(232,115,26,0.05);
+}
+
+.objetivo-num {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--naranja);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.objetivo-unidad {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.objetivo-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+}
+
+.objetivo-plataforma {
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--naranja);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* UNIVERSO */
+.universo-box {
+  background: var(--azul);
+  color: var(--blanco);
+  padding: 64px;
+  margin-top: 64px;
+  text-align: center;
+}
+
+.universo-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 48px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.universo-body {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.7);
+  max-width: 640px;
+  margin: 0 auto 32px;
+}
+
+.universo-frase {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--naranja-suave);
+}
+
+/* CLOSING */
+.closing {
+  background: var(--negro);
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(232,115,26,0.08) 0%, transparent 70%);
+}
+
+.closing-content { position: relative; }
+
+.closing-tag {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--naranja);
+  margin-bottom: 24px;
+}
+
+.closing-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 300;
+  color: var(--blanco);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.closing-title strong {
+  color: var(--naranja);
+  font-weight: 700;
+}
+
+.closing-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* FOOTER */
+footer {
+  background: var(--negro);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 32px 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer span {
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.08em;
+}
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* CHAPTER NAV */
+.chapter-nav {
+  background: var(--crema);
+  border-bottom: 1px solid var(--gris-claro);
+  padding: 0 64px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chapter-nav::-webkit-scrollbar { display: none; }
+
+.chapter-btn {
+  padding: 16px 24px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gris);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s;
+}
+
+.chapter-btn:hover, .chapter-btn.active {
+  color: var(--naranja);
+  border-bottom-color: var(--naranja);
+}
+
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .cover { padding: 60px 24px; }
+  section { padding: 60px 24px; }
+  .quien-grid, .concepto-grid, .pos-grid, .audiencia-grid, .voz-grid, .pilares-grid, .objetivos-grid, .referentes-grid { grid-template-columns: 1fr; }
+  .colores-grid { grid-template-columns: 1fr 1fr; }
+  .visual-section, .referentes-section, .objetivos-section { padding: 60px 24px; }
+  .propuesta-valor, .universo-box, .closing { padding: 60px 24px; }
+  footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+  .chapter-nav { padding: 0 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Fabio Melao · Brand Book</div>
+  <ul class="nav-links">
+    <li><a href="#quien">Quién es</a></li>
+    <li><a href="#concepto">Concepto</a></li>
+    <li><a href="#posicionamiento">Posicionamiento</a></li>
+    <li><a href="#audiencia">Audiencia</a></li>
+    <li><a href="#visual">Visual</a></li>
+    <li><a href="#voz">Voz</a></li>
+    <li><a href="#pilares">Pilares</a></li>
+    <li><a href="#objetivos">Objetivos</a></li>
+  </ul>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-bg"></div>
+  <p class="cover-tag">Brand Book · La Casita Records · 2026</p>
+  <h1 class="cover-title">
+    Fabio
+    <strong>Melao.</strong>
+  </h1>
+  <p class="cover-subtitle">Manual de Marca · Trópicourbano</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span>Artista</span>
+      <span>Fabio Muñoz</span>
+    </div>
+    <div class="cover-meta-item">
+      <span>Concepto</span>
+      <span>Trópicourbano</span>
+    </div>
+    <div class="cover-meta-item">
+      <span>Agencia</span>
+      <span>La Casita Records</span>
+    </div>
+    <div class="cover-meta-item">
+      <span>Año</span>
+      <span>2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTER NAV -->
+<div class="chapter-nav">
+  <button class="chapter-btn active" onclick="scrollTo('quien')">01 · Quién es</button>
+  <button class="chapter-btn" onclick="scrollTo('concepto')">02 · El Concepto</button>
+  <button class="chapter-btn" onclick="scrollTo('posicionamiento')">03 · Posicionamiento</button>
+  <button class="chapter-btn" onclick="scrollTo('audiencia')">04 · Audiencia</button>
+  <button class="chapter-btn" onclick="scrollTo('visual')">05 · Identidad Visual</button>
+  <button class="chapter-btn" onclick="scrollTo('referentes')">06 · Referentes</button>
+  <button class="chapter-btn" onclick="scrollTo('voz')">07 · Voz</button>
+  <button class="chapter-btn" onclick="scrollTo('pilares')">08 · Pilares</button>
+  <button class="chapter-btn" onclick="scrollTo('objetivos')">09 · Objetivos</button>
+</div>
+
+<!-- CAP 1 · QUIÉN ES -->
+<section id="quien">
+  <span class="section-tag reveal">Capítulo 01</span>
+  <h2 class="section-title reveal reveal-delay-1">Quién es<br><em>Fabio Melao.</em></h2>
+
+  <div class="quien-grid">
+    <div class="quien-body">
+      <p class="reveal">Hay artistas que encuentran la música. Y hay artistas que nacen con ella. Fabio Muñoz pertenece al segundo grupo. A los cinco años cantó por primera vez en un escenario — un concurso escolar. Desde ese momento, la pregunta nunca fue si la música era su camino. La pregunta siempre fue cómo recorrerlo.</p>
+
+      <p class="reveal reveal-delay-1">Más de quince años después, ese camino tiene nombre, tiene sonido y tiene propósito. Se llama Fabio Melao.</p>
+
+      <div class="quien-quote reveal reveal-delay-2">"Para que esto suene moderno tiene que sonar a Colombia, y para que sea internacional tiene que sonar a moderno."</div>
+
+      <p class="reveal reveal-delay-2">Ha grabado junto a Nicky Jam y Pipe Calderón. Ha tocado en la Feria de Cali, el Carnaval de Blancos y Negros, ferias de Manizales y en giras por México. Ha trabajado con Codiscos, Discos Fuentes y Colmusica. Ha compartido escenario con Irvin Manuelle, Maelo Ruiz, Richy Ray y el Combo de las Estrellas.</p>
+
+      <p class="reveal reveal-delay-3">Todo eso construyendo su propio proyecto. Sin soltar sus raíces. Sin perder su identidad.</p>
+    </div>
+
+    <div class="quien-stats">
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-num">+15</div>
+        <div class="stat-label">Años de carrera musical profesional</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Años cuando pisó su primer escenario</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Colaboraciones con artistas de escala internacional — Nicky Jam · Pipe Calderón</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-4">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Sellos y casas discográficas con las que ha trabajado</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proposito-box reveal">
+    <div class="proposito-label">Su propósito</div>
+    <div class="proposito-text">Para Fabio, el éxito no es la meta — es el vehículo. Porque mientras más grande sea su audiencia, más grande será el mensaje que puede dar. Amor, fe y alegría desde el trópico colombiano.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CAP 2 · EL CONCEPTO -->
+<div class="concepto-hero" id="concepto">
+  <div class="concepto-inner">
+    <span class="section-tag reveal" style="color: var(--naranja);">Capítulo 02</span>
+    <h2 class="section-title reveal reveal-delay-1" style="color: var(--blanco);">El Concepto.<br><em style="color: var(--naranja);">Trópicourbano.</em></h2>
+
+    <div class="concepto-grid">
+      <div class="concepto-body">
+        <p class="reveal">Trópicourbano no es un género — es un concepto. Es la música del trópico colombiano vestida de modernidad sin perder su esencia. No es folclore nostálgico ni urbano sin raíces. Es la fusión de los dos mundos hecha con criterio, con fe y con buen gusto.</p>
+
+        <p class="reveal reveal-delay-1">La escuela de Fabio fue la música colombiana en su forma más pura — orquestas tropicales, cumbia, chucuchucu, salsa, merengue, boleros, porros. Luego vino la salsa, y luego Nicky Jam. Y de esa combinación nació algo que no existía: el Trópicourbano.</p>
+
+        <div class="declaracion reveal reveal-delay-2">
+          <div class="declaracion-label">Filosofía del sonido</div>
+          <div class="declaracion-text">"Para que esto suene moderno tiene que sonar a Colombia, y para que sea internacional tiene que sonar a moderno."</div>
+        </div>
+
+        <div class="analogia reveal reveal-delay-3">
+          <div class="analogia-emoji">🫔</div>
+          <div class="analogia-title">La Empanada con Camarones</div>
+          <div class="analogia-body" style="color: rgba(255,255,255,0.5);">Tomé mis raíces — la música del trópico posicionada pero tal vez olvidada para algunos mercados — y la vestí de modernidad con buen gusto y su toque sutil guapachoso.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="formula-box reveal reveal-delay-1">
+          <div class="formula-label">La fórmula del sonido</div>
+          <div class="formula-items">
+            <div class="formula-item">
+              <span class="formula-icon">🎺</span>
+              <span class="formula-text">Vientos</span>
+            </div>
+            <div class="formula-plus">+</div>
+            <div class="formula-item">
+              <span class="formula-icon">🥁</span>
+              <span class="formula-text">Percusión</span>
+            </div>
+            <div class="formula-plus">+</div>
+            <div class="formula-item">
+              <span class="formula-icon">🎧</span>
+              <span class="formula-text">DJ</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; padding: 32px; border: 1px solid rgba(255,255,255,0.08);" class="reveal reveal-delay-2">
+          <div style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--naranja); margin-bottom: 12px;">Identidad cultural</div>
+          <p style="font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7;">Si se canta música folclórica y colombiana, existe el compromiso de involucrar orgánicamente en la propuesta la cultura, los hábitos y las costumbres del país. El trópico no es una estética — es una forma de ser.</p>
+        </div>
+
+        <div style="margin-top: 24px; padding: 32px; background: rgba(232,115,26,0.08); border-left: 3px solid var(--naranja);" class="reveal reveal-delay-3">
+          <div style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--naranja); margin-bottom: 12px;">La pregunta sensorial</div>
+          <div style="font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-style: italic; color: var(--blanco);">¿A qué sabe el trópico?</div>
+          <p style="font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 8px;">Cada decisión creativa — visual, musical, de contenido — responde a esta pregunta.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAP 3 · POSICIONAMIENTO -->
+<section id="posicionamiento">
+  <span class="section-tag reveal">Capítulo 03</span>
+  <h2 class="section-title reveal reveal-delay-1">Dónde estamos.<br><em>Hacia dónde vamos.</em></h2>
+
+  <div class="pos-grid">
+    <div class="pos-card hoy reveal">
+      <div class="pos-card-label">Hoy · Percepción actual</div>
+      <div class="pos-card-title">El que resuelve.</div>
+      <div class="pos-card-body">Lo perciben como versátil, de buen nivel, pero intercambiable. El precio es lo que diferencia en la contratación, no la identidad. Hay muchos que "resuelven" — y eso nos hace uno del montón.</div>
+    </div>
+    <div class="pos-card meta reveal reveal-delay-1">
+      <div class="pos-card-label">La meta · Percepción que construimos</div>
+      <div class="pos-card-title">El que definió el Trópicourbano.</div>
+      <div class="pos-card-body">Que cuando suene una canción suya la gente sepa que es Fabio antes de que termine el primer coro. Que lo contraten específicamente a él — porque nadie más hace lo que él hace.</div>
+    </div>
+  </div>
+
+  <div class="propuesta-valor reveal">
+    <div class="propuesta-label">Propuesta de valor única</div>
+    <div class="propuesta-text">"El único artista que tomó la música del trópico colombiano y la hizo sonar de hoy — sin traicionar sus raíces ni su fe."</div>
+    <div class="palabra-clave">LATINO</div>
+    <div class="frase-pos">Elegante pero del trópico.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CAP 4 · AUDIENCIA -->
+<section id="audiencia">
+  <span class="section-tag reveal">Capítulo 04</span>
+  <h2 class="section-title reveal reveal-delay-1">A quién<br><em>le hablamos.</em></h2>
+
+  <div class="audiencia-grid">
+    <div class="audiencia-card primaria reveal">
+      <div class="audiencia-tipo">Audiencia Primaria</div>
+      <div class="audiencia-title">El contratante</div>
+      <ul class="audiencia-items">
+        <li>Organizadores de eventos, ferias, bodas, corporativos</li>
+        <li>Entre 30 y 55 años</li>
+        <li>Buscan artistas con identidad clara y propuesta diferenciadora</li>
+        <li>Toman decisiones basadas en referencias y en lo que ven en digital</li>
+        <li>Hoy llegan por referidos — el contenido tiene que hacer ese trabajo de forma sistemática</li>
+      </ul>
+    </div>
+    <div class="audiencia-card secundaria reveal reveal-delay-1">
+      <div class="audiencia-tipo">Audiencia Secundaria</div>
+      <div class="audiencia-title">El fanático</div>
+      <ul class="audiencia-items">
+        <li>Entre 25 y 45 años</li>
+        <li>Latino o con conexión con la cultura latina</li>
+        <li>Le gusta bailar, le gusta la música con alma</li>
+        <li>Creció con la música tropical pero consume contenido moderno</li>
+        <li>Está en Instagram, TikTok y YouTube</li>
+        <li>Busca artistas que le hablen desde un lugar auténtico</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CAP 5 · IDENTIDAD VISUAL -->
+<div class="visual-section" id="visual">
+  <div class="visual-inner">
+    <span class="section-tag reveal">Capítulo 05</span>
+    <h2 class="section-title reveal reveal-delay-1">Cómo se<br><em>ve Fabio Melao.</em></h2>
+
+    <div class="estetica-label reveal">Filosofía visual</div>
+    <div class="estetica-title reveal reveal-delay-1">Todo lo que se vea de Fabio Melao tiene que responder a una sola pregunta:</div>
+    <div class="estetica-body reveal reveal-delay-2" style="font-family: Georgia, 'Times New Roman', serif; font-size: 28px; font-style: italic; color: var(--azul);">¿A qué sabe el trópico?</div>
+    <p class="estetica-body reveal reveal-delay-3">Calor. Color. Textura. Alegría con profundidad. No kitsch ni folclórico — elegante y tropical al mismo tiempo. La referencia visual siempre es Fonseca y Juan Luis Guerra: artistas que se ven modernos sin soltar sus raíces.</p>
+
+    <div class="colores-grid reveal">
+      <div class="color-swatch azul">
+        <div class="color-name">Azul Profundo</div>
+        <div class="color-hex">#1B3A6B</div>
+        <div class="color-desc">El mar · La elegancia</div>
+      </div>
+      <div class="color-swatch naranja">
+        <div class="color-name">Naranja Vibrante</div>
+        <div class="color-hex">#E8731A</div>
+        <div class="color-desc">El calor · La energía</div>
+      </div>
+      <div class="color-swatch blanco">
+        <div class="color-name">Blanco Cálido</div>
+        <div class="color-hex">#FAFAF8</div>
+        <div class="color-desc">Limpieza · Modernidad</div>
+      </div>
+      <div class="color-swatch dorado">
+        <div class="color-name">Dorado Suave</div>
+        <div class="color-hex">#C4A35A</div>
+        <div class="color-desc">Distinción · Trayectoria</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;" class="reveal">
+      <div style="padding: 36px; background: white; border: 1px solid var(--gris-claro);">
+        <div class="estetica-label">Tipografía display</div>
+        <div style="font-family: Georgia, 'Times New Roman', serif; font-size: 42px; font-weight: 600; color: var(--azul); line-height: 1;">Cormorant Garamond</div>
+        <p style="font-size: 13px; color: var(--gris); margin-top: 8px;">Para el nombre artístico, títulos y frases de impacto. Transmite trayectoria, distinción y carácter.</p>
+      </div>
+      <div style="padding: 36px; background: white; border: 1px solid var(--gris-claro);">
+        <div class="estetica-label">Tipografía cuerpo</div>
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 28px; font-weight: 300; color: var(--negro);">Inter Light</div>
+        <p style="font-size: 13px; color: var(--gris); margin-top: 8px;">Para textos secundarios, captions y comunicación de apoyo. Limpia, moderna y legible.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAP 6 · REFERENTES -->
+<div class="referentes-section" id="referentes">
+  <div class="referentes-inner">
+    <span class="section-tag reveal" style="color: var(--naranja);">Capítulo 06</span>
+    <h2 class="section-title reveal reveal-delay-1" style="color: var(--blanco);">Referencias<br><em style="color: var(--naranja);">e inspiración.</em></h2>
+
+    <div class="referentes-grid">
+      <div class="referente-card reveal">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Fonseca_en_el_VII_Festival_Internacional_de_la_Cultura_2012_%28cropped%29.jpg/440px-Fonseca_en_el_VII_Festival_Internacional_de_la_Cultura_2012_%28cropped%29.jpg" alt="Fonseca" class="referente-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="referente-img-placeholder" style="display:none;">🎵</div>
+        <div class="referente-body">
+          <div class="referente-tag">Musical · Visual</div>
+          <div class="referente-name">Fonseca</div>
+          <div class="referente-desc">Referente principal tanto a nivel musical como en su propuesta visual. La manera en que mezcla lo colombiano con lo moderno es exactamente la dirección de Fabio Melao.</div>
+        </div>
+      </div>
+
+      <div class="referente-card reveal reveal-delay-1">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Juan_Luis_Guerra_2010.jpg/440px-Juan_Luis_Guerra_2010.jpg" alt="Juan Luis Guerra" class="referente-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+        <div class="referente-img-placeholder" style="display:none;">🎶</div>
+        <div class="referente-body">
+          <div class="referente-tag">Identidad · Madurez de marca · Mensaje</div>
+          <div class="referente-name">Juan Luis Guerra</div>
+          <div class="referente-desc">Referente para la identidad visual, la madurez de la marca y el mensaje. Además de shows y música, deja mensaje en las redes. Eso es exactamente lo que Fabio quiere construir.</div>
+        </div>
+      </div>
+
+      <div class="referente-card reveal reveal-delay-2">
+        <div class="referente-img-placeholder">🎬</div>
+        <div class="referente-body">
+          <div class="referente-tag">Contenido Digital · Trends</div>
+          <div class="referente-name">Emyl Rusev</div>
+          <div class="referente-desc">Referencia específica para el desarrollo de tendencias en plataformas digitales. La manera en que adapta contenido a trends sin perder identidad es el modelo a seguir.</div>
+        </div>
+      </div>
+
+      <div class="referente-card reveal">
+        <div class="referente-img-placeholder">🎸</div>
+        <div class="referente-body">
+          <div class="referente-tag">Estética · Concepto Visual</div>
+          <div class="referente-name">DPM Band</div>
+          <div class="referente-desc">Referente directo para la estética y el concepto visual. La forma en que presentan su propuesta de banda en formato moderno es una referencia clave para Fabio Melao.</div>
+        </div>
+      </div>
+
+      <div class="referente-card reveal reveal-delay-1">
+        <div class="referente-img-placeholder">📱</div>
+        <div class="referente-body">
+          <div class="referente-tag">Creación de Contenido</div>
+          <div class="referente-name">Jerónimo Hernández</div>
+          <div class="referente-desc">Referencia para el estilo y la dinámica de creación de contenido. La espontaneidad preparada — lo que parece improvisado está pensado.</div>
+        </div>
+      </div>
+
+      <div class="referente-card reveal reveal-delay-2">
+        <div class="referente-img-placeholder">🎪</div>
+        <div class="referente-body">
+          <div class="referente-tag">Puesta en Escena</div>
+          <div class="referente-name">Afrosound</div>
+          <div class="referente-desc">Referente directo y absoluto para el diseño de la puesta en escena y el performance en vivo. La energía, el color y el movimiento son la referencia para los shows de Fabio.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAP 7 · VOZ -->
+<section id="voz">
+  <span class="section-tag reveal">Capítulo 07</span>
+  <h2 class="section-title reveal reveal-delay-1">Cómo habla<br><em>Fabio Melao.</em></h2>
+
+  <p class="reveal" style="font-size: 16px; line-height: 1.8; color: #444; max-width: 600px; margin-bottom: 48px;">Fabio habla como alguien que ha vivido lo que dice. Cercano, con fe, con humor suave, con orgullo de sus raíces. No usa el lenguaje del urbano ni el del tropical clásico — tiene su propio dialecto que mezcla los dos.</p>
+
+  <div class="voz-grid">
+    <div class="voz-card reveal">
+      <div class="voz-card-label">Lo que siempre está presente</div>
+      <div class="voz-card-title">Su voz tiene esto.</div>
+      <ul class="voz-items">
+        <li class="voz-item si">El trópico como identidad, no como género</li>
+        <li class="voz-item si">La fe como norte, no como religión impuesta</li>
+        <li class="voz-item si">La alegría como actitud, no como performance</li>
+        <li class="voz-item si">Colombia como origen, el mundo como destino</li>
+        <li class="voz-item si">Mensaje positivo en todo lo que comunica</li>
+        <li class="voz-item si">Cercanía real con la audiencia</li>
+      </ul>
+    </div>
+    <div class="voz-card reveal reveal-delay-1">
+      <div class="voz-card-label">Lo que nunca aparece</div>
+      <div class="voz-card-title">Su voz no tiene esto.</div>
+      <ul class="voz-items">
+        <li class="voz-item no">Pose sin sustancia</li>
+        <li class="voz-item no">Contenido genérico de "artista en estudio"</li>
+        <li class="voz-item no">Mensajes negativos o de confrontación</li>
+        <li class="voz-item no">Tendencias que no conecten con su universo</li>
+        <li class="voz-item no">Lenguaje que no le pertenezca</li>
+        <li class="voz-item no">Artificialidad ni exageración</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="universo-box reveal">
+    <div class="universo-title">El Universo de Marca</div>
+    <div class="universo-body">Todo gira alrededor de un eje central: Fabio Melao y el Trópicourbano. Cada pieza de contenido — por más espontánea que parezca — orbita ese eje. Su ropa, sus gestos, sus palabras, los lugares donde aparece, las personas con las que se muestra.</div>
+    <div class="universo-frase">"Lo espontáneo está preparado."</div>
+  </div>
+</section>
+
+<!-- CAP 8 · PILARES -->
+<section id="pilares">
+  <span class="section-tag reveal">Capítulo 08</span>
+  <h2 class="section-title reveal reveal-delay-1">Qué<br><em>publicamos.</em></h2>
+
+  <div class="pilares-grid">
+    <div class="pilar-card reveal">
+      <div class="pilar-num">01</div>
+      <div class="pilar-icon">🌴</div>
+      <div class="pilar-title">El Trópico es Hoy</div>
+      <div class="pilar-body">Contenido que demuestra que la música de Fabio no es del pasado. El proceso creativo, los ensayos, la fórmula Vientos + Percusión + DJ en acción.</div>
+      <ul class="pilar-ejemplos">
+        <li>BTS de grabación o ensayo</li>
+        <li>Clips del proceso creativo</li>
+        <li>La banda en acción</li>
+      </ul>
+    </div>
+
+    <div class="pilar-card reveal reveal-delay-1">
+      <div class="pilar-num">02</div>
+      <div class="pilar-icon">🙏</div>
+      <div class="pilar-title">El Hombre Detrás del Artista</div>
+      <div class="pilar-body">Fabio fuera del escenario. Con su familia, con su fe, con su equipo. Lo que conecta no es el artista — es la persona.</div>
+      <ul class="pilar-ejemplos">
+        <li>Momentos cotidianos auténticos</li>
+        <li>Fe y propósito en su lenguaje natural</li>
+        <li>Fabio con su familia</li>
+      </ul>
+    </div>
+
+    <div class="pilar-card reveal reveal-delay-2">
+      <div class="pilar-num">03</div>
+      <div class="pilar-icon">🎪</div>
+      <div class="pilar-title">El Trópico en Vivo</div>
+      <div class="pilar-body">Momentos del show. La energía, el baile, la respuesta de la gente. Fabio en escena es uno de sus activos más grandes — hay que mostrarlo constantemente.</div>
+      <ul class="pilar-ejemplos">
+        <li>Clips de shows en vivo</li>
+        <li>Reacciones de la audiencia</li>
+        <li>La banda completa en escena</li>
+      </ul>
+    </div>
+
+    <div class="pilar-card reveal reveal-delay-3">
+      <div class="pilar-num">04</div>
+      <div class="pilar-icon">✨</div>
+      <div class="pilar-title">Mensaje y Propósito</div>
+      <div class="pilar-body">El contenido que lleva el mensaje que Fabio quiere dar al mundo. Juan Luis Guerra es la referencia: además de música, deja mensaje.</div>
+      <ul class="pilar-ejemplos">
+        <li>Reflexiones desde el trópico</li>
+        <li>Fe expresada con naturalidad</li>
+        <li>Mensajes de amor y positividad</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CAP 9 · OBJETIVOS -->
+<div class="objetivos-section" id="objetivos">
+  <div class="objetivos-inner">
+    <span class="section-tag reveal" style="color: var(--naranja);">Capítulo 09</span>
+    <h2 class="section-title reveal reveal-delay-1" style="color: var(--blanco);">A dónde<br><em style="color: var(--naranja);">vamos.</em></h2>
+
+    <p class="reveal" style="font-size: 15px; color: rgba(255,255,255,0.5); max-width: 560px; line-height: 1.8; margin-bottom: 16px;">Objetivos concretos a 12 meses. No son aspiraciones — son metas que la estrategia de contenido que construimos semana a semana apunta a alcanzar.</p>
+
+    <div class="objetivos-grid">
+      <div class="objetivo-card reveal">
+        <div class="objetivo-num">5</div>
+        <div class="objetivo-unidad">por mes</div>
+        <div class="objetivo-label">Shows en vivo mensuales</div>
+        <div class="objetivo-plataforma">Eventos · Corporativos · Ferias</div>
+      </div>
+      <div class="objetivo-card reveal reveal-delay-1">
+        <div class="objetivo-num">20K</div>
+        <div class="objetivo-unidad">reproducciones</div>
+        <div class="objetivo-label">Reproducciones mensuales</div>
+        <div class="objetivo-plataforma">Spotify</div>
+      </div>
+      <div class="objetivo-card reveal reveal-delay-2">
+        <div class="objetivo-num">20K</div>
+        <div class="objetivo-unidad">seguidores</div>
+        <div class="objetivo-label">Seguidores en Instagram</div>
+        <div class="objetivo-plataforma">Instagram</div>
+      </div>
+      <div class="objetivo-card reveal reveal-delay-1">
+        <div class="objetivo-num">5K</div>
+        <div class="objetivo-unidad">suscriptores</div>
+        <div class="objetivo-label">Suscriptores en YouTube</div>
+        <div class="objetivo-plataforma">YouTube</div>
+      </div>
+      <div class="objetivo-card reveal reveal-delay-2">
+        <div class="objetivo-num">10K</div>
+        <div class="objetivo-unidad">seguidores</div>
+        <div class="objetivo-label">Seguidores en TikTok</div>
+        <div class="objetivo-plataforma">TikTok</div>
+      </div>
+      <div class="objetivo-card reveal reveal-delay-3">
+        <div class="objetivo-num">1</div>
+        <div class="objetivo-unidad">lanzamiento</div>
+        <div class="objetivo-label">"Que Falta Me Haces" — Bachata Trópicourbano</div>
+        <div class="objetivo-plataforma">Próximo mes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div class="closing-bg"></div>
+  <div class="closing-content reveal">
+    <div class="closing-tag">La Casita Records · 2026</div>
+    <div class="closing-title">Elegante<br><strong>pero del trópico.</strong></div>
+    <div class="closing-sub">Fabio Melao · Brand Book · Trópicourbano</div>
+  </div>
+</div>
+
+<footer>
+  <span>La Casita Records · Medellín, Colombia · 2026</span>
+  <span>Brand Book · Fabio Melao · Confidencial</span>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  document.querySelectorAll('.chapter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+window.addEventListener('scroll', () => {
+  const sections = ['quien','concepto','posicionamiento','audiencia','visual','referentes','voz','pilares','objetivos'];
+  const btns = document.querySelectorAll('.chapter-btn');
+  sections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= 100 && rect.bottom >= 100) {
+      btns.forEach(b => b.classList.remove('active'));
+      if (btns[i]) btns[i].classList.add('active');
+    }
+  });
+});
+</script>
+</body>
+</html>
